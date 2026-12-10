@@ -29,7 +29,7 @@ var (
 // WriteError reports how much of a frame was written before an I/O error.
 type WriteError struct {
 	BytesWritten int
-	Cause error
+	Cause        error
 }
 
 func (e *WriteError) Error() string {

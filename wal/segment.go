@@ -119,6 +119,9 @@ func writeFrame(file io.Writer, sequence uint64, payload []byte) error {
 	header := encodeHeader(sequence, payload)
 	total := 0
 	for _, part := range [][]byte{header[:], payload} {
+		if len(part) == 0 {
+			continue
+		}
 		n, err := file.Write(part)
 		total += n
 		if err == nil && n != len(part) {

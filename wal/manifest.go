@@ -9,10 +9,10 @@ import (
 )
 
 const (
-	manifestName = "MANIFEST"
-	manifestMagic = 0x52534d4e
+	manifestName    = "MANIFEST"
+	manifestMagic   = 0x52534d4e
 	manifestVersion = 1
-	manifestLen = 20
+	manifestLen     = 20
 )
 
 func readManifest(path string) (uint64, error) {

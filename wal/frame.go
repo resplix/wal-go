@@ -10,9 +10,9 @@ import (
 )
 
 const (
-	frameMagic = 0x52535032
+	frameMagic  = 0x52535032
 	legacyMagic = 0x52535058
-	headerLen = 20
+	headerLen   = 20
 
 	// MaxPayloadBytes is the hard protocol limit, including on recovery.
 	MaxPayloadBytes = 64 * 1024 * 1024
@@ -21,7 +21,7 @@ const (
 // Frame is a WAL record. The caller owns the returned payload.
 type Frame struct {
 	SequenceID uint64
-	Payload []byte
+	Payload    []byte
 }
 
 func encodeHeader(sequence uint64, payload []byte) [headerLen]byte {
